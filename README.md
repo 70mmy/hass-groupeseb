@@ -1,4 +1,4 @@
-# Tefal (Groupe SEB) — Home Assistant integration
+# Groupe SEB — Home Assistant integration
 
 Connects Home Assistant to Tefal / Groupe SEB connected appliances through the
 same cloud API the official Android app uses, and exposes each appliance's
@@ -10,7 +10,7 @@ generic connectivity + firmware profile.
 
 ## Status
 
-Status monitoring plus the first command — `tefal.send_recipe` (send a recipe to an
+Status monitoring plus the first command — `groupeseb.send_recipe` (send a recipe to an
 appliance), confirmed live. See [`docs/commands.md`](docs/commands.md) for the full
 command map and planned controls.
 
@@ -41,11 +41,11 @@ profile — contributions welcome.
 ## Install
 
 **HACS (recommended):** HACS → ⋮ → *Custom repositories* → add `https://github.com/70mmy/hass-groupeseb`
-as an *Integration* → install **Tefal (Groupe SEB)** → restart Home Assistant.
+as an *Integration* → install **Groupe SEB** → restart Home Assistant.
 
-**Manual:** copy `custom_components/tefal/` into your HA `config/custom_components/` and restart.
+**Manual:** copy `custom_components/groupeseb/` into your HA `config/custom_components/` and restart.
 
-Then: **Settings → Devices & Services → Add Integration → "Tefal (Groupe SEB)"**.
+Then: **Settings → Devices & Services → Add Integration → "Groupe SEB"**.
 
 ## Setup & signing in
 
@@ -87,7 +87,7 @@ cooking status carries only the step index and type — the **total step count a
 step description text are not in it** (they live in the recipe detail, which this
 integration does not fetch).
 
-`Recipe ID` and `Variant ID` are the two identifiers the `tefal.send_recipe` action
+`Recipe ID` and `Variant ID` are the two identifiers the `groupeseb.send_recipe` action
 takes, so an automation can read the recipe you ran and re-send it later.
 
 The cooking sensors are fed by dedicated MQTT topics (`<thingType>/<assetId>/cookingStatus` and
@@ -96,12 +96,12 @@ The cooking sensors are fed by dedicated MQTT topics (`<thingType>/<assetId>/coo
 
 ## Services
 
-`tefal.send_recipe` — send a recipe to an appliance (the app's "send to my appliance"
+`groupeseb.send_recipe` — send a recipe to an appliance (the app's "send to my appliance"
 button). It writes the recipe to the device's desired shadow; the appliance loads it and
 you press *start* on the device.
 
 ```yaml
-service: tefal.send_recipe
+service: groupeseb.send_recipe
 target:
   device_id: <your Cook4me>
 data:
@@ -130,9 +130,9 @@ python3.13 -m venv .venv-test
 
 | path | what |
 |---|---|
-| `custom_components/tefal/api/` | standalone client: auth, REST, Cognito, SigV4, MQTT shadow |
-| `custom_components/tefal/appliances/` | per-appliance entity profiles (descriptor registry) |
-| `custom_components/tefal/` | HA plumbing: config flow, coordinator, entities, platforms |
+| `custom_components/groupeseb/api/` | standalone client: auth, REST, Cognito, SigV4, MQTT shadow |
+| `custom_components/groupeseb/appliances/` | per-appliance entity profiles (descriptor registry) |
+| `custom_components/groupeseb/` | HA plumbing: config flow, coordinator, entities, platforms |
 | `scripts/probe.py` | end-to-end live check + shadow capture |
 | `docs/` | reverse-engineered API (`api.md`) and command spec (`commands.md`) |
 | `tests/` | unit + mocked-setup tests |

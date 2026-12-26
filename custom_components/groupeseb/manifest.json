@@ -1,6 +1,6 @@
 {
-  "domain": "tefal",
-  "name": "Tefal (Groupe SEB)",
+  "domain": "groupeseb",
+  "name": "Groupe SEB",
   "codeowners": ["@70mmy"],
   "config_flow": true,
   "dependencies": [],
@@ -11,5 +11,5 @@
   "requirements": [
     "paho-mqtt>=1.6.1"
   ],
-  "version": "0.2.0"
+  "version": "0.3.0"
 }

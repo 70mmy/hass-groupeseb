@@ -10,7 +10,7 @@ FIXTURES = Path(__file__).parent / "fixtures"
 
 @pytest.fixture(autouse=True)
 def auto_enable_custom_integrations(enable_custom_integrations):
-    """Make the `tefal` custom component importable in tests."""
+    """Make the `groupeseb` custom component importable in tests."""
     yield
 
 

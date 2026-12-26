@@ -1,4 +1,4 @@
-"""Services for the Tefal integration (shadow desired-state commands)."""
+"""Services for the Groupe SEB integration (shadow desired-state commands)."""
 
 from __future__ import annotations
 
@@ -32,11 +32,11 @@ def _asset_for_device(hass: HomeAssistant, device_id: str) -> tuple:
         (ident[1] for ident in device.identifiers if ident[0] == DOMAIN), None
     )
     if asset_id is None:
-        raise ServiceValidationError(f"Device {device_id} is not a Tefal appliance")
+        raise ServiceValidationError(f"Device {device_id} is not a Groupe SEB appliance")
     for coordinator in hass.data.get(DOMAIN, {}).values():
         if asset_id in coordinator.appliances:
             return coordinator, asset_id
-    raise HomeAssistantError(f"No loaded Tefal account owns device {device_id}")
+    raise HomeAssistantError(f"No loaded Groupe SEB account owns device {device_id}")
 
 
 def async_register_services(hass: HomeAssistant) -> None:

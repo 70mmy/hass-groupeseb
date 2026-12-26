@@ -12,10 +12,10 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.tefal.api.client import SebConfig
-from custom_components.tefal.api.cognito import AwsCredentials
-from custom_components.tefal.api.models import Appliance
-from custom_components.tefal.const import DOMAIN
+from custom_components.groupeseb.api.client import SebConfig
+from custom_components.groupeseb.api.cognito import AwsCredentials
+from custom_components.groupeseb.api.models import Appliance
+from custom_components.groupeseb.const import DOMAIN
 
 FAKE_CONFIG = SebConfig(
     client_id="CLIENT",
@@ -90,7 +90,7 @@ def mocked_entry(hass):
         domain=DOMAIN,
         title="Tefal (RO)",
         data={"country": "RO", "language": "ro", "refresh_token": "TOK"},
-        unique_id="tefal_test",
+        unique_id="groupeseb_test",
     )
     entry.add_to_hass(hass)
 
@@ -103,22 +103,22 @@ def mocked_entry(hass):
 
     patches = [
         patch(
-            "custom_components.tefal.coordinator.SebClient.async_fetch_config",
+            "custom_components.groupeseb.coordinator.SebClient.async_fetch_config",
             AsyncMock(return_value=FAKE_CONFIG),
         ),
         patch(
-            "custom_components.tefal.coordinator.SebClient.async_list_appliances",
+            "custom_components.groupeseb.coordinator.SebClient.async_list_appliances",
             AsyncMock(return_value=[COOK]),
         ),
         patch(
-            "custom_components.tefal.coordinator.SebAuth.from_refresh_token",
+            "custom_components.groupeseb.coordinator.SebAuth.from_refresh_token",
             return_value=auth,
         ),
         patch(
-            "custom_components.tefal.coordinator.CognitoClient.async_get_credentials",
+            "custom_components.groupeseb.coordinator.CognitoClient.async_get_credentials",
             AsyncMock(return_value=creds),
         ),
-        patch("custom_components.tefal.coordinator.ShadowClient", FakeShadowClient),
+        patch("custom_components.groupeseb.coordinator.ShadowClient", FakeShadowClient),
     ]
     for p in patches:
         p.start()
@@ -195,7 +195,7 @@ async def test_setup_creates_device_and_entities(
     assert hass.states.get(step).state == "3"
     assert hass.states.get(step_type).state == "Cooking"
 
-    # The tefal.send_recipe service writes the recipe to the device shadow.
+    # The groupeseb.send_recipe service writes the recipe to the device shadow.
     assert hass.services.has_service(DOMAIN, "send_recipe")
     await hass.services.async_call(
         DOMAIN,

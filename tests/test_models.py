@@ -2,18 +2,18 @@
 
 import json
 
-from custom_components.tefal.api.models import (
+from custom_components.groupeseb.api.models import (
     Appliance,
     CookingMode,
     CookingStatus,
     CookingStatusValue,
     ShadowDocument,
 )
-from custom_components.tefal.api.shadow import (
+from custom_components.groupeseb.api.shadow import (
     desired_update_payload,
     shadow_update_topic,
 )
-from custom_components.tefal.appliances import get_profile
+from custom_components.groupeseb.appliances import get_profile
 
 
 def test_send_recipe_shadow_payload_matches_app():
@@ -92,7 +92,7 @@ def test_cooking_status_parse():
 
 def test_cooking_status_recipe_ids(recipe_cooking_status):
     # Captured live while running a recipe: both ids must be kept separately,
-    # matching the tefal.send_recipe action's recipe_id / variant_id.
+    # matching the groupeseb.send_recipe action's recipe_id / variant_id.
     c = CookingStatus.from_json(recipe_cooking_status)
     assert c.mode is CookingMode.RECIPE
     assert c.recipe_title == "Ciorbă de văcuță"

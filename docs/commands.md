@@ -1,7 +1,7 @@
 # Commands
 
 The integration started read-only; the first write command, **send recipe**, is
-now implemented and confirmed live (`tefal.send_recipe`). This documents what the
+now implemented and confirmed live (`groupeseb.send_recipe`). This documents what the
 app *can* send so further controls can be added. Sources: static analysis of
 `com.groupeseb.tefal.food` (controller `zw.f` implementing `me0.c`) plus the
 confirmed shadow/topic model and live captures. Payloads marked **(unverified)**
@@ -32,7 +32,7 @@ re-emit its current cooking status.
 | Request current shadow | publish `$aws/things/<thing>/shadow/get` | *(empty)* | internal (coordinator) |
 | Refresh cooking status | publish `<thingType>/<assetId>/getCookingStatus` | `"{}"` | internal (coordinator, confirmed) |
 | Set localization / timezone | `shadow/update` desired | `{"state":{"desired":{"localization":{"timeZone":"<tz>"}}}}` (confirmed in `d.java`) | internal (set from HA tz) |
-| **Send recipe to appliance** | `shadow/update` desired (`zw.f.i`) | `{"state":{"desired":{"recipe":{"functionalId":"<recipeId>","variant":{"functionalId":"<variantId>"}}}}}` **(CONFIRMED live)** | `service: tefal.send_recipe` ✅ implemented |
+| **Send recipe to appliance** | `shadow/update` desired (`zw.f.i`) | `{"state":{"desired":{"recipe":{"functionalId":"<recipeId>","variant":{"functionalId":"<variantId>"}}}}}` **(CONFIRMED live)** | `service: groupeseb.send_recipe` ✅ implemented |
 | Start / stop a program | appliance op | `{"currentOperation":{"program":{"key":"<KEY>"},"parameters":[...]}}` **(unverified)** | `select` (program) + `button` start/stop |
 | Pause / resume | appliance op | **(unverified)** | `button` |
 
@@ -50,7 +50,7 @@ Button "Trimite la produsul meu" / "send to my appliance". Captured live on
   path form seen in a decompiled test fixture is **not** the wire format.)
 - IDs come from the SEB recipe catalog (`/v1/recipes/…`); a future milestone could
   add a `select` populated from the user's saved recipes.
-- Exposed as the `tefal.send_recipe` service (`services.py` → `coordinator.async_send_recipe`
+- Exposed as the `groupeseb.send_recipe` service (`services.py` → `coordinator.async_send_recipe`
   → `ShadowClient.update_desired`). The appliance loads the recipe; pressing *start*
   stays a manual step on the device.
 

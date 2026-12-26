@@ -1,10 +1,10 @@
-# AGENTS.md — working on the Tefal (Groupe SEB) HA integration
+# AGENTS.md — working on the Groupe SEB HA integration
 
 Orientation for AI agents and new contributors. It records what was reverse‑engineered,
 how the code is laid out, the conventions that must be kept, and the gotchas that cost time.
 For protocol depth see [`docs/api.md`](docs/api.md); for the command map see
 [`docs/commands.md`](docs/commands.md). Confirmed constants live in
-`custom_components/tefal/const.py` — reference that file, don't duplicate values here.
+`custom_components/groupeseb/const.py` — reference that file, don't duplicate values here.
 
 ## What this is
 
@@ -20,9 +20,9 @@ Unofficial; not affiliated with Groupe SEB. No credentials, tokens, or captures 
 
 | path | what |
 |---|---|
-| `custom_components/tefal/api/` | **Standalone client, must stay HA‑free** (see constraint below): `auth.py`, `client.py` (REST), `cognito.py`, `sigv4.py`, `shadow.py` (MQTT/WSS), `models.py` |
-| `custom_components/tefal/appliances/` | Descriptor registry: `base.py`, `generic.py` (fallback), `cook4me.py`, `__init__.py` (`get_profile`) |
-| `custom_components/tefal/` | HA plumbing: `__init__.py`, `config_flow.py`, `coordinator.py`, `entity.py`, `sensor.py`, `binary_sensor.py`, `services.py` + `services.yaml`, `diagnostics.py`, `manifest.json`, `strings.json`, `translations/en.json` |
+| `custom_components/groupeseb/api/` | **Standalone client, must stay HA‑free** (see constraint below): `auth.py`, `client.py` (REST), `cognito.py`, `sigv4.py`, `shadow.py` (MQTT/WSS), `models.py` |
+| `custom_components/groupeseb/appliances/` | Descriptor registry: `base.py`, `generic.py` (fallback), `cook4me.py`, `__init__.py` (`get_profile`) |
+| `custom_components/groupeseb/` | HA plumbing: `__init__.py`, `config_flow.py`, `coordinator.py`, `entity.py`, `sensor.py`, `binary_sensor.py`, `services.py` + `services.yaml`, `diagnostics.py`, `manifest.json`, `strings.json`, `translations/en.json` |
 | `scripts/probe.py` | Standalone end‑to‑end live check + shadow/cooking capture (no HA needed) |
 | `docs/` | `api.md` (reverse‑engineered protocol), `commands.md` (command spec) |
 | `tests/` | `pytest` + `pytest-homeassistant-custom-component`; fixtures are redacted real captures |
@@ -98,7 +98,7 @@ payload: {"state":{"desired":{"recipe":{"functionalId":"<recipeId>",
 
 IDs are **bare numeric strings** (e.g. `1040559` / `318047`) — NOT the `/v1/recipes/…/` path
 form seen in a decompiled test fixture. Captured live from both the button and the running
-recipe's `currentRecipe`, and the two match. Exposed via the `tefal.send_recipe` service and the
+recipe's `currentRecipe`, and the two match. Exposed via the `groupeseb.send_recipe` service and the
 `Recipe ID` / `Variant ID` diagnostic sensors (so an automation can re‑send an observed recipe).
 
 ## HA integration specifics
@@ -115,7 +115,7 @@ recipe's `currentRecipe`, and the two match. Exposed via the `tefal.send_recipe`
   onto the HA loop. `DeviceState{appliance, shadow, cooking, alert}` keyed by `asset_id`. Message
   routing by topic: `$aws/...` → shadow; `.../cookingStatus` → `CookingStatus`; `.../alert` → alert.
   Public command method `async_send_recipe`.
-- **Services** (`services.py`): `tefal.send_recipe` registered on first entry setup, removed when the
+- **Services** (`services.py`): `groupeseb.send_recipe` registered on first entry setup, removed when the
   last entry unloads; resolves target `device_id` → device registry → `(DOMAIN, asset_id)` →
   coordinator. Device identity is `identifiers={(DOMAIN, asset_id)}` (see `entity.py`).
 - **Config flow**: two steps — country/language (fetch config) then paste the
@@ -191,5 +191,5 @@ by capturing a real payload with `probe.py` and saving the redacted JSON under `
 ## Status
 
 Working: full appliance status, live cooking status (incl. recipe), and the first write command
-(`tefal.send_recipe`). First release tagged `v0.1.0`. See `docs/commands.md` for unverified commands
+(`groupeseb.send_recipe`). First release tagged `v0.1.0`. See `docs/commands.md` for unverified commands
 (start/stop/pause) still to be confirmed by the subscribe‑and‑observe method above.

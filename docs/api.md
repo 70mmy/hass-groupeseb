@@ -292,7 +292,7 @@ While running a **recipe** (`mode: "recipe"`), the same topic carries the recipe
 ```
 
 `currentRecipe.functionalId` is the recipe grouping id and `currentRecipe.variant.functionalId`
-the variant id — exactly the `recipe_id` / `variant_id` the `tefal.send_recipe` action takes. They
+the variant id — exactly the `recipe_id` / `variant_id` the `groupeseb.send_recipe` action takes. They
 are exposed as the `Recipe ID` / `Variant ID` diagnostic sensors so an automation can re-send a
 recipe it observed. (These match the ids captured from the app's send-recipe button — see
 `docs/commands.md`.)

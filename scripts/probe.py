@@ -30,13 +30,13 @@ sys.path.insert(0, str(REPO_ROOT))
 
 import aiohttp  # noqa: E402
 
-from custom_components.tefal.api.auth import (  # noqa: E402
+from custom_components.groupeseb.api.auth import (  # noqa: E402
     SebAuth,
     SebAuthInvalidAuth,
 )
-from custom_components.tefal.api.client import SebClient  # noqa: E402
-from custom_components.tefal.api.cognito import CognitoClient  # noqa: E402
-from custom_components.tefal.api.shadow import ShadowClient  # noqa: E402
+from custom_components.groupeseb.api.client import SebClient  # noqa: E402
+from custom_components.groupeseb.api.cognito import CognitoClient  # noqa: E402
+from custom_components.groupeseb.api.shadow import ShadowClient  # noqa: E402
 
 
 def load_dotenv(path: Path) -> dict[str, str]:

@@ -1,13 +1,13 @@
 send_recipe:
   name: Send recipe
   description: >-
-    Send a recipe to a Tefal appliance (writes it to the device's desired
+    Send a recipe to a Groupe SEB appliance (writes it to the device's desired
     shadow, exactly like the app's "send to my appliance" button). The
     appliance loads the recipe; starting the program remains a manual step on
     the device.
   target:
     device:
-      integration: tefal
+      integration: groupeseb
   fields:
     recipe_id:
       name: Recipe ID

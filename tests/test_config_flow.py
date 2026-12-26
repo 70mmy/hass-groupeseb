@@ -6,9 +6,9 @@ import pytest
 from homeassistant import config_entries
 from homeassistant.data_entry_flow import FlowResultType
 
-from custom_components.tefal.api.auth import SebAuthError
-from custom_components.tefal.api.client import SebConfig
-from custom_components.tefal.const import DOMAIN
+from custom_components.groupeseb.api.auth import SebAuthError
+from custom_components.groupeseb.api.client import SebConfig
+from custom_components.groupeseb.const import DOMAIN
 
 FAKE_CONFIG = SebConfig(
     client_id="CLIENT",
@@ -29,7 +29,7 @@ REDIRECT = "gsmoduser://tokens#access_token=AAA&id_token=BBB&refresh_token=REFRE
 
 def _patch_fetch_config():
     return patch(
-        "custom_components.tefal.config_flow.SebClient.async_fetch_config",
+        "custom_components.groupeseb.config_flow.SebClient.async_fetch_config",
         AsyncMock(return_value=FAKE_CONFIG),
     )
 
@@ -45,7 +45,7 @@ def _patch_auth(refresh_result):
         else None,
     )
     return patch(
-        "custom_components.tefal.config_flow.SebAuth.from_refresh_token",
+        "custom_components.groupeseb.config_flow.SebAuth.from_refresh_token",
         return_value=auth,
     )
 

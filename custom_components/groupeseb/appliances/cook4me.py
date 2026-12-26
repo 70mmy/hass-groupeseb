@@ -96,7 +96,7 @@ COOK4ME_SENSORS = [
         icon="mdi:chef-hat",
         value_fn=lambda s: s.cooking.recipe_title if s.cooking else None,
     ),
-    # The two ids needed to re-send this recipe via the tefal.send_recipe action.
+    # The two ids needed to re-send this recipe via the groupeseb.send_recipe action.
     TefalSensorDescription(
         key="recipe_id",
         name="Recipe ID",

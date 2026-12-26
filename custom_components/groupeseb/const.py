@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Final
 
-DOMAIN: Final = "tefal"
+DOMAIN: Final = "groupeseb"
 
 # --- Config bootstrap (DCP configuration service) -------------------------
 # GET {CONFIG_BASE_URL}/common-api/v3/configurations/{apiKey}?version=&country=&lang=
