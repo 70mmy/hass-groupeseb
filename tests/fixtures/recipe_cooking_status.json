@@ -1,0 +1,30 @@
+{
+  "operationStart": "2026-12-25T22:18:21.000+02",
+  "version": 24,
+  "eventDate": "2026-12-25T22:21:03.000+02",
+  "currentRecipe": {
+    "title": "Ciorbă de văcuță",
+    "functionalId": "1040559",
+    "variant": {
+      "functionalId": "318047"
+    }
+  },
+  "currentOperation": {
+    "parameters": [],
+    "program": {
+      "key": "PROGRAM_200063",
+      "name": "High Stir Fry Cooking"
+    }
+  },
+  "currentStep": {
+    "stepIndex": 2,
+    "functionalId": "606472",
+    "type": {
+      "key": "COOKING",
+      "name": "Cooking"
+    }
+  },
+  "currentStatus": "warming",
+  "progress": 58,
+  "mode": "recipe"
+}

@@ -1,0 +1,15 @@
+{
+  "domain": "tefal",
+  "name": "Tefal (Groupe SEB)",
+  "codeowners": ["@70mmy"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/70mmy/hass-groupeseb",
+  "integration_type": "hub",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/70mmy/hass-groupeseb/issues",
+  "requirements": [
+    "paho-mqtt>=1.6.1"
+  ],
+  "version": "0.2.0"
+}

@@ -1,0 +1,19 @@
+{
+  "currentStatus": "cooking",
+  "elapsedTime": 158,
+  "currentOperation": {
+    "parameters": [
+      {
+        "value": "0",
+        "type": "DURATION"
+      }
+    ],
+    "program": {
+      "key": "PROGRAM_200143",
+      "name": "Low Stir Fry Cooking"
+    }
+  },
+  "eventDate": "2026-12-25T21:48:03.000+02",
+  "version": 39,
+  "operationStart": "2026-12-25T21:45:24.000+02"
+}

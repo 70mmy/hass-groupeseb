@@ -1,0 +1,38 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tefal account",
+        "description": "Choose your country and language. On the next step you will sign in to your Tefal (Groupe SEB) account.",
+        "data": {
+          "country": "Country code (e.g. RO)",
+          "language": "Language code (e.g. ro)"
+        }
+      },
+      "auth": {
+        "title": "Sign in to Tefal",
+        "description": "1. Open this link in a browser and sign in:\n{authorize_url}\n\n2. After signing in the browser is redirected to a page that fails to load (an address starting with `gsmoduser://tokens#...`). Copy that full address from the address bar and paste it below. You can also paste just the refresh token if you already have it.",
+        "data": {
+          "redirect_result": "Pasted redirect address (or refresh token)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Tefal",
+        "description": "Your Tefal login needs to be renewed.\n\n1. Open this link and sign in:\n{authorize_url}\n\n2. Paste the resulting `gsmoduser://tokens#...` address (or a refresh token) below.",
+        "data": {
+          "redirect_result": "Pasted redirect address (or refresh token)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the Tefal service.",
+      "invalid_auth": "That login could not be used. Make sure you pasted the full redirect address.",
+      "no_refresh_token": "No refresh token found in what you pasted.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This account is already configured.",
+      "reauth_successful": "Re-authentication was successful."
+    }
+  }
+}

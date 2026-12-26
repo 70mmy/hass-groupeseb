@@ -1,0 +1,142 @@
+{
+  "state": {
+    "reported": {
+      "status": {
+        "connected": false,
+        "lastConnection": 1798227979047,
+        "synchronizing": false,
+        "unpairing": [],
+        "updating": false,
+        "otaUpdated": false,
+        "firmwareUpdate": {
+          "updateStatus": "SUCCEEDED"
+        },
+        "lastDisconnection": 1798230888661,
+        "otaRetry": false
+      },
+      "attributes": [
+        {
+          "value": "2",
+          "key": "brand"
+        },
+        {
+          "value": "4",
+          "key": "area"
+        }
+      ],
+      "firmware": {
+        "updateDate": 0,
+        "files": [
+          {
+            "type": "ui",
+            "name": "",
+            "version": "5.1.35",
+            "product": ""
+          },
+          {
+            "type": "wifi",
+            "name": "",
+            "version": "3.8.1",
+            "product": ""
+          }
+        ],
+        "priority": "low",
+        "version": ""
+      }
+    }
+  },
+  "metadata": {
+    "reported": {
+      "status": {
+        "connected": {
+          "timestamp": 1798230888
+        },
+        "lastConnection": {
+          "timestamp": 1798227979
+        },
+        "synchronizing": {
+          "timestamp": 1798227983
+        },
+        "unpairing": [],
+        "updating": {
+          "timestamp": 1798227983
+        },
+        "otaUpdated": {
+          "timestamp": 1798227983
+        },
+        "firmwareUpdate": {
+          "updateStatus": {
+            "timestamp": 1764937969
+          }
+        },
+        "lastDisconnection": {
+          "timestamp": 1798230888
+        },
+        "otaRetry": {
+          "timestamp": 1798227983
+        }
+      },
+      "attributes": [
+        {
+          "value": {
+            "timestamp": 1798227983
+          },
+          "key": {
+            "timestamp": 1798227983
+          }
+        },
+        {
+          "value": {
+            "timestamp": 1798227983
+          },
+          "key": {
+            "timestamp": 1798227983
+          }
+        }
+      ],
+      "firmware": {
+        "updateDate": {
+          "timestamp": 1798227983
+        },
+        "files": [
+          {
+            "type": {
+              "timestamp": 1798227983
+            },
+            "name": {
+              "timestamp": 1798227983
+            },
+            "version": {
+              "timestamp": 1798227983
+            },
+            "product": {
+              "timestamp": 1798227983
+            }
+          },
+          {
+            "type": {
+              "timestamp": 1798227983
+            },
+            "name": {
+              "timestamp": 1798227983
+            },
+            "version": {
+              "timestamp": 1798227983
+            },
+            "product": {
+              "timestamp": 1798227983
+            }
+          }
+        ],
+        "priority": {
+          "timestamp": 1798227983
+        },
+        "version": {
+          "timestamp": 1798227983
+        }
+      }
+    }
+  },
+  "version": 148,
+  "timestamp": 1798232221
+}

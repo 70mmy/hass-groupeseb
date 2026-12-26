@@ -1,0 +1,12 @@
+.env
+re/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.venv-test/
+.venv*/
+ha-config/
+*.egg-info/
+.DS_Store
+.idea/

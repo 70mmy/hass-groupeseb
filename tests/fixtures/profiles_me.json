@@ -1,0 +1,21 @@
+{
+  "household": {
+    "products": [
+      {
+        "name": "Consuela4food",
+        "appliance": "APPLIANCE_1090",
+        "cmmf": "0000000000",
+        "domains": ["PRO_COO"],
+        "iot": {
+          "functionalId": "00000000-0000-0000-0000-000000000000",
+          "thingType": "COO001"
+        }
+      },
+      {
+        "name": "Not connected kettle",
+        "appliance": "APPLIANCE_0001",
+        "domains": ["PRO_KET"]
+      }
+    ]
+  }
+}
